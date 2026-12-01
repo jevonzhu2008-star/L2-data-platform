@@ -2,8 +2,8 @@ window.L2_DATA = {
  "meta": {
   "title": "L2 PBI报表开发平台",
   "subtitle": "集团管理报表 · 报表页 / 语义模型 / 指标映射",
-  "updated": "2026-11-30 18:18",
-  "generatedAt": "2026-11-30T18:18:00",
+  "updated": "2026-12-01 11:17",
+  "generatedAt": "2026-12-01T11:17:58",
   "sources": [
    "02.PBIP 语义模型与报表",
    "03.项目映射文件"
@@ -237,12 +237,12 @@ window.L2_DATA = {
    "screenshotTime": "2026-10-31 09:39",
    "mapping": {
     "code": "",
-    "name": "Security_Ore_Permission",
-    "file": "deliverables/mappings/Security_Ore_Permission.xlsx",
+    "name": "Finance_Security_Ore_Permission",
+    "file": "deliverables/mappings/Finance_Security_Ore_Permission.xlsx",
     "sheets": [
      {
       "name": "Security_Ore_Permission",
-      "rows": 12,
+      "rows": 13,
       "cols": 3,
       "samples": [
        [
@@ -263,7 +263,7 @@ window.L2_DATA = {
       ]
      }
     ],
-    "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/Security_Ore_Permission.xlsx"
+    "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/Finance_Security_Ore_Permission.xlsx"
    }
   },
   {
@@ -4887,8 +4887,8 @@ window.L2_DATA = {
    "sourceNote": "SharePoint",
    "process": {
     "mode": "import",
-    "mcode": "let\n\t    /*\n\t    【查询名称】Security_Ore_Permission 权限表取数\n\t    【对应报表】无 —— 原为 RLS 角色 Role_Dynamic_OreFilter 的权限来源，角色已于 82f2d64 删除\n\t    【数据源】SharePoint 财经站点「Security_Ore_Permission.xlsx」的 Sheet「Security_Ore_Permission」\n\t    【说明】\n\t        1、不读 BW，只读 SharePoint 权限表\n\t        2、字段：UPN（用户主邮箱）、OreName（矿体名，* 表示全部矿体）、IsActive（授权是否生效）\n\t        3、现状：RLS 已删除，本表暂无消费方，整表与全部列 isHidden\n\t        4、恢复 RLS 前须按「UPN + OreName」去重\n\t    */\n\t    // ========== 1. 读取 SharePoint 权限表 ==========\n\t    // 列出财经 SharePoint 站点文件\n\t    源 = SharePoint.Files(财经SharePoint站点, [ApiVersion = 15]),\n\t    // 筛出权限 xlsx 并取二进制内容\n\t    权限文件 = Table.SelectRows(源, each Text.Contains([Name], \"Security_Ore_Permission\") and [Extension] = \".xlsx\"){0}[Content],\n\t    // 工作簿只解析一次\n\t    权限工作簿 = Excel.Workbook(权限文件, true),\n\t    // ========== 2. 取权限明细 ==========\n\t    // 取权限明细 Sheet\n\t    权限明细 = 权限工作簿{[Item = \"Security_Ore_Permission\", Kind = \"Sheet\"]}[Data]\n\tin\n\t    权限明细",
-    "lines": 23,
+    "mcode": "let\n\t    /*\n\t    【查询名称】Security_Ore_Permission 权限表取数\n\t    【对应报表】无 —— 原为 RLS 角色 Role_Dynamic_OreFilter 的权限来源，角色已于 82f2d64 删除\n\t    【数据源】SharePoint 财经站点「Security_Ore_Permission.xlsx」的 Sheet「Security_Ore_Permission」\n\t    【说明】\n\t        1、不读 BW，只读 SharePoint 权限表\n\t        2、字段：UPN（用户主邮箱）、OreName（矿体名，* 表示全部矿体）、IsActive（授权是否生效）\n\t        3、现状：RLS 已删除，本表暂无消费方，整表与全部列 isHidden\n\t        4、恢复 RLS 前须按「UPN + OreName」去重\n\t    */\n\t    // ========== 1. 读取 SharePoint 权限表 ==========\n\t    // 列出财经 SharePoint 站点文件\n\t    源 = SharePoint.Files(财经SharePoint站点, [ApiVersion = 15]),\n\t  已筛选行 = Table.SelectRows(源, each Text.Contains([Name], \"Finance_Security_Ore_Permission\")),\n\t  导航 = 已筛选行{[Name = \"Finance_Security_Ore_Permission.xlsx\", #\"Folder Path\" = \"https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/\"]}[Content],\n\t  #\"导入的 Excel 工作簿\" = Excel.Workbook(导航, null, true),\n\t  #\"导航 1\" = #\"导入的 Excel 工作簿\"{[Item = \"Security_Ore_Permission\", Kind = \"Sheet\"]}[Data],\n\t  已提升标题 = Table.PromoteHeaders(#\"导航 1\", [PromoteAllScalars = true]),\n\t  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{\"UPN\", type text}, {\"OreName\", type text}, {\"IsActive\", type logical}}, \"zh-Hans\")\n\tin\n\t    已更改列类型",
+    "lines": 22,
     "meta": {
      "查询名称": "Security_Ore_Permission 权限表取数",
      "对应报表": "无 —— 原为 RLS 角色 Role_Dynamic_OreFilter 的权限来源，角色已于 82f2d64 删除",
@@ -4902,20 +4902,20 @@ window.L2_DATA = {
     ],
     "steps": [
      {
-      "name": "源",
-      "comment": "列出财经 SharePoint 站点文件"
+      "name": "已筛选行",
+      "comment": ""
      },
      {
-      "name": "权限文件",
-      "comment": "筛出权限 xlsx 并取二进制内容"
+      "name": "导航",
+      "comment": ""
      },
      {
-      "name": "权限工作簿",
-      "comment": "工作簿只解析一次"
+      "name": "已提升标题",
+      "comment": ""
      },
      {
-      "name": "权限明细",
-      "comment": "取权限明细 Sheet"
+      "name": "已更改列类型",
+      "comment": ""
      }
     ],
     "parameters": [
@@ -5445,7 +5445,7 @@ window.L2_DATA = {
    "sourceNote": "SharePoint",
    "process": {
     "mode": "import",
-    "mcode": "let\n\t    /*\n\t    【查询名称】矿体表\n\t    【对应报表】L2-04-01 库存汇总表页的「矿体」切片器；各事实表 [矿体] 列的维度\n\t    【数据源】SharePoint 财经站点「维度表.xlsx」的 Sheet「矿体」\n\t    【说明】\n\t        1、不读 BW，只读 SharePoint 维度表\n\t        2、主键 [矿体]，[矿体排序] 供 sortByColumn 控制展示顺序\n\t        3、按 [矿体] 去重，保证关系与切片器不会出现一对多\n\t        4、消费方：L2-01-04 / L2-01-14 / L2-01-25 / L2-03-06 / L2-04-01 / L2-04-01v2 的 [矿体] 列，另有 L2-03-01 [业务板块] 的自动检测关系\n\t        5、历史：原为 RLS 角色 Role_Dynamic_OreFilter 的过滤对象，角色已于 82f2d64 删除\n\t    */\n\t    // ========== 1. 读取 SharePoint 维度表 ==========\n\t    // 列出财经 SharePoint 站点文件\n\t    源 = SharePoint.Files(财经SharePoint站点, [ApiVersion = 15]),\n\t    // 筛出「维度表.xlsx」并取二进制内容\n\t    维度表文件 = Table.SelectRows(源, each Text.Contains([Name], \"维度表\") and [Extension] = \".xlsx\"){0}[Content],\n\t    // 工作簿只解析一次\n\t    矿体工作簿 = Excel.Workbook(维度表文件, true),\n\t    // ========== 2. 按 [矿体] 去重生成维度 ==========\n\t    // 主键唯一才能供关系与切片器匹配\n\t    矿体维度 = Table.Distinct(矿体工作簿{[Item = \"矿体\", Kind = \"Sheet\"]}[Data], {\"矿体\"})\n\tin\n\t    矿体维度",
+    "mcode": "let\n\t    /*\n\t    【查询名称】矿体表\n\t    【对应报表】L2-04-01 库存汇总表页的「矿体」切片器；各事实表 [矿体] 列的维度\n\t    【数据源】SharePoint 财经站点「维度表.xlsx」的 Sheet「矿体」\n\t    【说明】\n\t        1、不读 BW，只读 SharePoint 维度表\n\t        2、主键 [矿体]，[矿体排序] 供 sortByColumn 控制展示顺序\n\t        3、按 [矿体] 去重，保证关系与切片器不会出现一对多\n\t        4、消费方：L2-01-04 / L2-01-14 / L2-01-25 / L2-03-06 / L2-04-01 / L2-04-01v2 的 [矿体] 列，另有 L2-03-01 [业务板块] 的自动检测关系\n\t        5、历史：原为 RLS 角色 Role_Dynamic_OreFilter 的过滤对象，角色已于 82f2d64 删除\n\t    */\n\t    // ========== 1. 读取 SharePoint 维度表 ==========\n\t    // 列出财经 SharePoint 站点文件\n\t    源 = SharePoint.Files(财经SharePoint站点, [ApiVersion = 15]),\n\t    // 筛出「维度表.xlsx」并取二进制内容\n\t    维度表文件 = Table.SelectRows(源, each Text.Contains([Name], \"财经维度表\") and [Extension] = \".xlsx\"){0}[Content],\n\t    // 工作簿只解析一次\n\t    矿体工作簿 = Excel.Workbook(维度表文件, true),\n\t    // ========== 2. 按 [矿体] 去重生成维度 ==========\n\t    // 主键唯一才能供关系与切片器匹配\n\t    矿体维度 = Table.Distinct(矿体工作簿{[Item = \"矿体\", Kind = \"Sheet\"]}[Data], {\"矿体\"})\n\tin\n\t    矿体维度",
     "lines": 24,
     "meta": {
      "查询名称": "矿体表",
@@ -5952,6 +5952,36 @@ window.L2_DATA = {
  ],
  "roles": [],
  "mappings": [
+  {
+   "code": "",
+   "name": "Finance_Security_Ore_Permission",
+   "file": "deliverables/mappings/Finance_Security_Ore_Permission.xlsx",
+   "sheets": [
+    {
+     "name": "Security_Ore_Permission",
+     "rows": 13,
+     "cols": 3,
+     "samples": [
+      [
+       "UPN",
+       "OreName",
+       "IsActive"
+      ],
+      [
+       "group_admin@cmoc.com",
+       "*",
+       "True"
+      ],
+      [
+       "user_kfm@cmoc.com",
+       "KFM",
+       "True"
+      ]
+     ]
+    }
+   ],
+   "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/Finance_Security_Ore_Permission.xlsx"
+  },
   {
    "code": "L2-01-02",
    "name": "L2-01-02 集团合并利润汇总表指标映射",
@@ -6765,38 +6795,8 @@ window.L2_DATA = {
   },
   {
    "code": "",
-   "name": "Security_Ore_Permission",
-   "file": "deliverables/mappings/Security_Ore_Permission.xlsx",
-   "sheets": [
-    {
-     "name": "Security_Ore_Permission",
-     "rows": 12,
-     "cols": 3,
-     "samples": [
-      [
-       "UPN",
-       "OreName",
-       "IsActive"
-      ],
-      [
-       "group_admin@cmoc.com",
-       "*",
-       "True"
-      ],
-      [
-       "user_kfm@cmoc.com",
-       "KFM",
-       "True"
-      ]
-     ]
-    }
-   ],
-   "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/Security_Ore_Permission.xlsx"
-  },
-  {
-   "code": "",
-   "name": "维度表",
-   "file": "deliverables/mappings/维度表.xlsx",
+   "name": "财经维度表",
+   "file": "deliverables/mappings/财经维度表.xlsx",
    "sheets": [
     {
      "name": "矿体",
@@ -6818,7 +6818,7 @@ window.L2_DATA = {
      ]
     }
    ],
-   "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/%E7%BB%B4%E5%BA%A6%E8%A1%A8.xlsx"
+   "webUrl": "https://xsyzz.sharepoint.com/sites/CMOCGroup/Shared Documents/05.345项目/03.项目映射文件/%E8%B4%A2%E7%BB%8F%E7%BB%B4%E5%BA%A6%E8%A1%A8.xlsx"
   }
  ],
  "pbix": [

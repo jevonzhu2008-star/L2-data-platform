@@ -1,6 +1,6 @@
 window.L2_CHAT_INDEX = {
  "version": "1",
- "generatedAt": "2026-11-30 18:18",
+ "generatedAt": "2026-12-01 11:17",
  "summary": "CMOC L2 PBI 报表开发平台：13 个报表页，语义模型含 17 张表、32 个度量值、20 条关系；另有 14 个指标映射 Excel。可回答报表结构、表与字段、度量值 DAX、指标口径与映射来源；平台不提供业务数值查询。",
  "objects": [
   {
@@ -938,6 +938,18 @@ window.L2_CHAT_INDEX = {
    "route": "#/page/L2-06-01"
   },
   {
+   "id": "mapping:Finance_Security_Ore_Permission",
+   "kind": "mapping",
+   "code": "",
+   "name": "Finance_Security_Ore_Permission",
+   "text": "指标映射：Finance_Security_Ore_Permission（）。工作表：Security_Ore_Permission。文件：deliverables/mappings/Finance_Security_Ore_Permission.xlsx",
+   "keywords": [
+    "Finance_Security_Ore_Permission",
+    ""
+   ],
+   "route": "#/mappings/"
+  },
+  {
    "id": "mapping:L2-01-02 集团合并利润汇总表指标映射",
    "kind": "mapping",
    "code": "L2-01-02",
@@ -1082,25 +1094,13 @@ window.L2_CHAT_INDEX = {
    "route": "#/mappings/L2-06-01"
   },
   {
-   "id": "mapping:Security_Ore_Permission",
+   "id": "mapping:财经维度表",
    "kind": "mapping",
    "code": "",
-   "name": "Security_Ore_Permission",
-   "text": "指标映射：Security_Ore_Permission（）。工作表：Security_Ore_Permission。文件：deliverables/mappings/Security_Ore_Permission.xlsx",
+   "name": "财经维度表",
+   "text": "指标映射：财经维度表（）。工作表：矿体。文件：deliverables/mappings/财经维度表.xlsx",
    "keywords": [
-    "Security_Ore_Permission",
-    ""
-   ],
-   "route": "#/mappings/"
-  },
-  {
-   "id": "mapping:维度表",
-   "kind": "mapping",
-   "code": "",
-   "name": "维度表",
-   "text": "指标映射：维度表（）。工作表：矿体。文件：deliverables/mappings/维度表.xlsx",
-   "keywords": [
-    "维度表",
+    "财经维度表",
     ""
    ],
    "route": "#/mappings/"
